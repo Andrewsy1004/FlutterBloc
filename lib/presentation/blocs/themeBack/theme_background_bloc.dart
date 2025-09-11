@@ -14,7 +14,7 @@ class ThemeBackgroundBloc
   }
 
   void _onToggleDarkMode(
-    ThemeBackgroundEvent event,
+    ToggleThemeEvent event,
     Emitter<ThemeBackgroundState> emit,
   ) {
     emit(
