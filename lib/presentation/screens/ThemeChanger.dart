@@ -9,25 +9,36 @@ class Themechanger extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeState = context.watch<ThemeBackgroundBloc>().state;
+    return BlocConsumer<ThemeBackgroundBloc, ThemeBackgroundState>(
+      listenWhen: (previous, current) =>
+          previous.appTheme.darkMode != current.appTheme.darkMode,
+      listener: (context, state) {
+        final mode = state.appTheme.darkMode ? "Oscuro 🌙" : "Claro ☀️";
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Theme Changer'),
-        actions: [
-          IconButton(
-            onPressed: () {
-              context.read<ThemeBackgroundBloc>().add(ToggleThemeEvent());
-            },
-            icon: Icon(
-              themeState.appTheme.darkMode
-                  ? Icons.dark_mode_outlined
-                  : Icons.light_mode_outlined,
-            ),
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text("Tema cambiado a $mode")));
+      },
+      builder: (context, themeState) {
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('Theme Changer'),
+            actions: [
+              IconButton(
+                onPressed: () {
+                  context.read<ThemeBackgroundBloc>().add(ToggleThemeEvent());
+                },
+                icon: Icon(
+                  themeState.appTheme.darkMode
+                      ? Icons.dark_mode_outlined
+                      : Icons.light_mode_outlined,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-      body: const ThemeViewColors(),
+          body: const ThemeViewColors(),
+        );
+      },
     );
   }
 }

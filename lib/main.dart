@@ -15,13 +15,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeState = context.watch<ThemeBackgroundBloc>().state;
+    // final themeState = context.watch<ThemeBackgroundBloc>().state;
 
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      theme: themeState.appTheme.theme(),
-      routerConfig: appRouter,
+    return BlocBuilder<ThemeBackgroundBloc, ThemeBackgroundState>(
+      builder: (context, themeState) {
+        return MaterialApp.router(
+          debugShowCheckedModeBanner: false,
+          title: 'Ejemplo Flutter BLoC',
+          theme: themeState.appTheme.theme(),
+          routerConfig: appRouter,
+        );
+      },
     );
   }
 }
